@@ -1,34 +1,29 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const tooltipContainer = document.querySelector('.tooltip-container');
-    const emailAnchor = tooltipContainer.querySelector('.email');
-    const tooltip = tooltipContainer.querySelector('.tooltip');
+// The button stays hidden when the browser cannot copy; the mailto link always works.
+(() => {
+    const button = document.getElementById('copy-email');
+    const status = document.getElementById('copy-status');
+    if (!button || !navigator.clipboard) return;
 
-    tooltipContainer.addEventListener('click', () => {
-        const email = emailAnchor.textContent.trim();
-        navigator.clipboard.writeText(email).then(() => {
-            tooltip.textContent = 'Copied';
-            setTimeout(() => {
-                tooltip.textContent = 'Copy my email address';
-            }, 1200);
-        });
-    });
+    const label = button.textContent;
+    let timer;
+    button.hidden = false;
 
-    tooltipContainer.addEventListener('touchstart', (event) => {
-        event.preventDefault(); // Prevents the click event from firing immediately
-        tooltip.style.visibility = 'visible';
-    }, {
-        passive: true
-    });
+    const show = (message) => {
+        button.textContent = message;
+        status.textContent = message;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            button.textContent = label;
+            status.textContent = '';
+        }, 2000);
+    };
 
-    tooltipContainer.addEventListener('touchend', () => {
-        const email = emailAnchor.textContent.trim();
-        navigator.clipboard.writeText(email).then(() => {
-            tooltip.textContent = 'Copied';
-            setTimeout(() => {
-                tooltip.textContent = 'Copy my email address';
-            }, 1200);
-        });
-    }, {
-        passive: true
+    button.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(button.dataset.email);
+            show('Email copied');
+        } catch (e) {
+            show('Could not copy');
+        }
     });
-});
+})();

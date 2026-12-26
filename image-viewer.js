@@ -1,82 +1,51 @@
-// Get all image elements with class 'image'
-const images = document.querySelectorAll('.image');
+// Opens .zoom links in a full-screen viewer. Without JavaScript they open the image itself.
+(() => {
+    const links = document.querySelectorAll('a.zoom');
+    if (!links.length || typeof HTMLDialogElement === 'undefined') return;
 
-// Loop through each image and add an event listener for both click and touchstart
-images.forEach(image => {
-    image.addEventListener('click', () => showModal(image));
-    image.addEventListener('touchstart', () => showModal(image));
-});
+    const viewer = document.createElement('dialog');
+    viewer.className = 'viewer';
+    viewer.setAttribute('aria-label', 'Image viewer');
+    viewer.innerHTML = `
+        <div class="viewer-controls">
+            <button type="button" data-action="zoom">Actual size</button>
+            <button type="button" data-action="close">Close</button>
+        </div>
+        <div class="viewer-scroll" tabindex="0"><img alt=""></div>`;
+    document.body.appendChild(viewer);
 
-function showModal(image) {
-    // Create a new modal element
-    const modal = document.createElement('div');
-    modal.classList.add('modal');
+    const scroller = viewer.querySelector('.viewer-scroll');
+    const image = viewer.querySelector('img');
+    const zoomButton = viewer.querySelector('[data-action="zoom"]');
 
-    // Create a new image element
-    const modalImage = new Image();
-    modalImage.src = image.src;
-    modalImage.alt = image.alt;
+    const setZoom = (zoomed) => {
+        viewer.classList.toggle('is-zoomed', zoomed);
+        zoomButton.textContent = zoomed ? 'Fit to screen' : 'Actual size';
+    };
 
-    // Add the image to the modal
-    modal.appendChild(modalImage);
-
-    // Create a close button
-    const closeButton = document.createElement('button');
-    closeButton.classList.add('close');
-    closeButton.innerHTML = '<ion-icon name="close"></ion-icon>';
-    closeButton.addEventListener('click', () => {
-        // Remove the modal from the DOM
-        modal.remove();
-
-        // Remove the 'modal-open' class from the body to allow scrolling again
-        document.body.classList.remove('modal-open');
+    links.forEach((link) => {
+        link.addEventListener('click', (event) => {
+            // Leave "open in new tab" shortcuts alone
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            image.src = link.href;
+            image.alt = link.querySelector('img').alt;
+            setZoom(false);
+            viewer.showModal();
+            scroller.scrollTo(0, 0);
+            document.body.classList.add('viewer-open');
+        });
     });
 
-
-    // Add the close button to the modal
-    modal.appendChild(closeButton);
-
-    // Add the modal to the DOM
-    document.body.appendChild(modal);
-
-    // Add the active class to the modal to show it with transition
-    setTimeout(() => {
-        modal.classList.add('active');
-    }, 0);
-
-    // Add the 'modal-open' class to the body to prevent scrolling in the background
-    document.body.classList.add('modal-open');
-
-    // Add event listener for pressing the escape key
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            // Remove the modal from the DOM
-            modal.remove();
-
-            // Remove the 'modal-open' class from the body to allow scrolling again
-            document.body.classList.remove('modal-open');
-        }
+    zoomButton.addEventListener('click', () => setZoom(!viewer.classList.contains('is-zoomed')));
+    image.addEventListener('click', () => setZoom(!viewer.classList.contains('is-zoomed')));
+    viewer.querySelector('[data-action="close"]').addEventListener('click', () => viewer.close());
+    scroller.addEventListener('click', (event) => {
+        if (event.target === scroller) viewer.close();
     });
-
-    // Add event listener for clicking outside of the modal
-    modal.addEventListener('click', (event) => {
-        if (event.target === modal) {
-            // Remove the modal from the DOM
-            modal.remove();
-
-            // Remove the 'modal-open' class from the body to allow scrolling again
-            document.body.classList.remove('modal-open');
-        }
+    // Also fires when Escape closes the dialog
+    viewer.addEventListener('close', () => {
+        document.body.classList.remove('viewer-open');
+        image.removeAttribute('src');
     });
-
-    // Add event listener for tapping outside of the modal on mobile devices
-    document.addEventListener('touchstart', (event) => {
-        if (!modal.contains(event.target)) {
-            // Remove the modal from the DOM
-            modal.remove();
-
-            // Remove the 'modal-open' class from the body to allow scrolling again
-            document.body.classList.remove('modal-open');
-        }
-    });
-}
+})();

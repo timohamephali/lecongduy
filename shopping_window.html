@@ -2,90 +2,125 @@
 <html lang="en" dir="ltr">
 
 <head>
-   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1HS6GFKDLM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-1HS6GFKDLM');
-</script>
-
     <meta charset="UTF-8">
-    <title>Poseidon &mdash; Duy Le (Jacky)</title>
-    <meta name="author" content="Duy Le (Jacky)">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Poseidon &#8211; Duy Le (Jacky)">
-    <meta name="description" content="Imagine a world...
-where you can turn your shopping windows into a multi-channel device, making additional sales and huge branding. WITHOUT changing your windows! where you can turn your digital signage screens into multi-channel devices, making additional sale">
+    <title>Poseidon: Shopping Window &mdash; Duy Le (Jacky)</title>
+    <meta name="author" content="Duy Le (Jacky)">
+    <meta name="description" content="Turning shop windows into touch screens where people can buy outside store opening hours and have it delivered.">
+    <meta name="color-scheme" content="light dark">
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Poseidon &mdash; Duy Le">
-    <meta property="og:description" content="Imagine a world...
-where you can turn your shopping windows into a multi-channel device, making additional sales and huge branding. WITHOUT changing your windows! where you can turn your digital signage screens into multi-channel devices, making additional sale">
-    <meta property="og:url" content="https://lecongduy.com/poseidon">
-    <meta property="og:image" content="images/comments-cover.jpg">
+    <meta property="og:title" content="Poseidon: Shopping Window &mdash; Duy Le (Jacky)">
+    <meta property="og:description" content="Turning shop windows into touch screens where people can buy outside store opening hours and have it delivered.">
+    <meta property="og:url" content="https://lecongduy.com/shopping_window.html">
+    <meta property="og:image" content="https://lecongduy.com/images/poseidon-screen-1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="apple-touch-icon" href="assets/apple-icon.png">
-    <link rel="stylesheet" href="css/styles.css">
+    <!-- Apply the theme before first paint so the page never flashes -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var dark = saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === 'dark';
+            document.documentElement.classList.toggle('dark', dark);
+        })();
+    </script>
+
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+    <link rel="apple-touch-icon" href="./assets/apple-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz@1,6..72&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1HS6GFKDLM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-1HS6GFKDLM');
+    </script>
 </head>
 
-<body>
-    <header>
-        <div class="menu">
-            <div class="menu-container">
-                <div class="back-button-container">
-                    <a class="back-button" href="./">Home</a>
-                </div>
-                <div class="theme-switcher-container">
-                    <button title="Toggle theme" id="theme-switcher">
-                        <ion-icon alt="Theme switcher icon" name="moon"></ion-icon>
-                    </button>
-                </div>
-            </div>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <a class="site-name" href="./">Duy Le <span class="site-name-alt">(Jacky)</span></a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="./#work">Work</a>
+                <a href="./#about">About</a>
+                <a href="./#contact">Contact</a>
+                <button type="button" class="icon-button" id="theme-switcher" aria-label="Switch to dark theme">
+                    <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
+                    <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg>
+                </button>
+            </nav>
         </div>
-        <h1 class="main-title">
-            Poseidon - Shopping Window
-        </h1>
-        <p class="project-metadata">
-            2018
-      </p>
-        <p>
-           You can shop at the screens outside of store opening hours and have it delivered to your door.
-
-I Help produce UI, graphics elements. Practice on product usage to create user cases. Support in producing graphics for Marketing campaigns
-        </p>
-        
-        
-        <figure class="project-img">
-           <center><iframe width="100%" height="460"  src="https://www.youtube.com/embed/f_qpCUqaDhs?si=9YJk92OgFwZFXL7H" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></center>
-        </figure>
     </header>
-    <main>
+    <main id="main" class="case container">
+        <div class="case-intro">
+            <a class="back-link" href="./#work"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+            <h1>Poseidon: Shopping Window</h1>
+            <p class="lead">You can shop at the screens outside of store opening hours and have it delivered to your door.</p>
+            <dl class="meta">
+                <div><dt>Year</dt><dd>2018</dd></div>
+                <div><dt>Scope</dt><dd>UI, graphic elements, user cases</dd></div>
+                <div><dt>Also</dt><dd>Marketing campaign graphics</dd></div>
+            </dl>
+        </div>
+            <figure class="wide">
+                <iframe class="video" src="https://www.youtube.com/embed/f_qpCUqaDhs?si=wgv_RgXdtEwVGZoT" title="Vivobarefoot x Poseidon 24/7 product video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+                <figcaption>Product video: Vivobarefoot x Poseidon 24/7.</figcaption>
+            </figure>
         <section>
-            <center><iframe src="https://player.vimeo.com/video/330424787?h=2ada3bc623" width="100%" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-</center>
+            <h2>Imagine a world where your shop window sells</h2>
+            <p>Poseidon turns shopping windows and digital signage screens into multi-channel devices that bring additional sales and branding, without changing the windows themselves.</p>
+            <p>I helped produce the UI and graphic elements, practised using the product to create user cases, and supported the graphics for marketing campaigns.</p>
+            <figure class="wide">
+                <iframe class="video" src="https://player.vimeo.com/video/330424787?h=2ada3bc623&amp;title=0&amp;byline=0&amp;portrait=0" title="Poseidon shopping window in use" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+                <figcaption>The shopping window in use.</figcaption>
+            </figure>
         </section>
         <section>
-          <center> <img src="images/shopping window.png"  width="75%" alt="Poseidon"/></center>
-			
+            <h2>Key screens</h2>
+            <figure class="wide">
+                <a class="zoom" href="images/poseidon-screen-1.jpg">
+                    <img src="images/poseidon-screen-1.jpg" width="1480" height="740" alt="Start screen with a large Vivobarefoot shoe, side arrows and a button that says press me in German" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">Enlarge</span>
+                </a>
+                <figcaption>Start screen: browse products and tap to begin.</figcaption>
+            </figure>
+            <figure class="wide">
+                <a class="zoom" href="images/poseidon-screen-2.jpg">
+                    <img src="images/poseidon-screen-2.jpg" width="1480" height="740" alt="Product screen with price, gallery and two buttons: buy online or buy here in the shop" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">Enlarge</span>
+                </a>
+                <figcaption>Product detail: buy online or here in the shop.</figcaption>
+            </figure>
+            <figure class="wide">
+                <a class="zoom" href="images/poseidon-screen-3.jpg">
+                    <img src="images/poseidon-screen-3.jpg" width="1480" height="740" alt="Store information screen with photos, opening hours and contact details" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">Enlarge</span>
+                </a>
+                <figcaption>Store information: photos, opening hours and contact.</figcaption>
+            </figure>
         </section>
-       
+        <a class="next-project container" href="roadsurfer.html">
+            <span>Next project</span>
+            <strong>Redesigning Roadsurfer <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong>
+        </a>
     </main>
-    <footer>
-        <div class="footer-container">
-            <p class="footer-text">Next</p>
-            <p class="footer-project-title">
-                <a href="advanced-dashboard.html">Advanced Dashboard Table for Space Management on Containter Ship</a>
-            </p>
+    <footer class="site-footer">
+        <div class="container site-footer-inner">
+            <p>&copy; 2026 Duy Le (Jacky)</p>
+            <a href="#top">Back to top</a>
         </div>
     </footer>
-    <script src="theme-switcher.js" defer></script>
-    <script src="image-viewer.js" defer></script>
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="./theme-switcher.js" defer></script>
+    <script src="./image-viewer.js" defer></script>
 </body>
 
 </html>

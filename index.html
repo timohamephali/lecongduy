@@ -2,131 +2,132 @@
 <html lang="en" dir="ltr">
 
 <head>
- 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SVQN32710C"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-SVQN32710C');
-</script>
-
     <meta charset="UTF-8">
-    <title>Duy Le (Jacky)  &mdash; Product Designer</title>
-    <meta name="author" content="Duy Le ">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Duy Le ">
+    <title>Duy Le (Jacky) &mdash; Product Designer</title>
+    <meta name="author" content="Duy Le (Jacky)">
     <meta name="description" content="Product &amp; Experience Designer based in Ho Chi Minh City, Vietnam.">
+    <meta name="color-scheme" content="light dark">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Duy Le ">
-    <meta property="og:description" content="Product &amp; Experience designer based in Ho Chi Minh City, Vietnam.">
-    <meta property="og:url" content="https://lecongduy.com/"> 
+    <meta property="og:title" content="Duy Le (Jacky) &mdash; Product Designer">
+    <meta property="og:description" content="Product &amp; Experience Designer based in Ho Chi Minh City, Vietnam.">
+    <meta property="og:url" content="https://lecongduy.com/">
+    <meta property="og:image" content="https://lecongduy.com/images/roadsurfer-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Apply the theme before first paint so the page never flashes -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var dark = saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === 'dark';
+            document.documentElement.classList.toggle('dark', dark);
+        })();
+    </script>
 
     <link rel="icon" type="image/png" href="./assets/favicon.png">
     <link rel="apple-touch-icon" href="./assets/apple-icon.png">
-    <link rel="stylesheet" href="./css/styles.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz@1,6..72&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SVQN32710C"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-SVQN32710C');
+    </script>
 </head>
 
-<body>
-    <header>
-        <div class="menu">
-            <div class="menu-container">
-                <div class="back-button-container">
-                    <a class="back-button" href="./">Duy Le (Jacky) </a>
-                </div>
-                <div class="theme-switcher-container">
-                    <button title="Toggle theme" id="theme-switcher">
-                        <ion-icon alt="Theme switcher icon" name="moon"></ion-icon>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div class="header">
-            <div class="avatar-container">
-                <img class="avatar" width="80px" src="assets/avatar.png" alt="Avatar" title="Me waiting for pizza in Saigon">
-            </div>
-            <h1>
-                Product Designer 
- <em class="subtitle">simplifying complexity into clear, usable experiences.</em> <br> Building space/data tools for ships by day. Exploring tools & writing by night.
-            </h1>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <a class="site-name" href="./">Duy Le <span class="site-name-alt">(Jacky)</span></a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <button type="button" class="icon-button" id="theme-switcher" aria-label="Switch to dark theme">
+                    <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
+                    <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg>
+                </button>
+            </nav>
         </div>
     </header>
-    <main>
-        <section id="work">
-            <h2 class="section-title">
-                Work
-            </h2>
-            <div class="project-block">
-                <a title="View project" class="project-item" href="roadsurfer.html">
-                    <div class="project-item-box">
-                        <h4 class="project-title">
-                            Redesigning Roadsurfer<ion-icon alt="Arrow icon" name="arrow-forward"></ion-icon>
-                        </h4>
-                        <p class="project-description">
-                           Roadsurfer is the biggest campervan expert in Europe. At roadsurfer, you can rent cool and colourful Campervan models in Germany, France, Spain, Portugal, ...
-                        </p>
-                    </div>
-                </a>
-				 <a title="View project" class="project-item" href="shopping_window.html">
-                    <div class="project-item-box">
-                        <h4 class="project-title">
-                            Poseidon - Shopping Window<ion-icon alt="Arrow icon" name="arrow-forward"></ion-icon>
-                        </h4>
-                        <p class="project-description">
-                            Imagine a world...
-where you can turn your shopping windows into a multi-channel device, making additional sales and huge branding. WITHOUT changing your windows! where you can turn your digital signage screens into multi-channel devices, making additional sale
-                        </p>
-                    </div>
-                </a>
+    <main id="main">
+        <section class="hero container">
+            <img class="avatar" width="80" height="80" src="assets/avatar.png" alt="Portrait of Duy Le" title="Me waiting for pizza in Saigon">
+            <h1>Product Designer <em>simplifying complexity into clear, usable experiences.</em></h1>
+            <p class="lead">Building space/data tools for ships by day. Exploring tools &amp; writing by night.</p>
+            <div class="actions">
+                <a class="button button-primary" href="#work">See my work</a>
+                <a class="button" href="#contact">Get in touch</a>
             </div>
         </section>
-     
-        <section id="about">
-            <h2 class="section-title">
-                About
-            </h2>
-            <p>
-              As someone who has been working for nearly 2 decades in the industry, I've seen many trends come and go, and I've picked up a lot over the years.
 
-            </p>
-            <p>
-                
-I see design as a broad topic that touches every part of our lives, something organic and ever-changing that comes in many different guises. There is no one process or method in which it happens. The creative possibilities inherent in everything are what always fascinates me regardless of the industry or user demographic.  
-
-
-            </p>
-            <p>
-              After all, I truly believe there is no boring way to make money, and every venture is a fun new playground in which to try brave new things. Change is the only constant. My goal is to always challenge everything and think critically. Never follow convention and define success on your terms.
-          </p>
-       
+        <section id="work" class="section container">
+            <h2>Work</h2>
+            <div class="project-grid">
+                    <a class="project-card" href="roadsurfer.html">
+                        <div class="project-cover">
+                            <img src="images/roadsurfer-thumb.jpg" width="1400" height="999" alt="Roadsurfer back-office screens: booking plan, damage export and booking detail">
+                        </div>
+                        <div class="project-heading">
+                            <h3>Redesigning Roadsurfer</h3>
+                            <span class="project-year">2019</span>
+                        </div>
+                        <p>Booking site and back-office redesign for a campervan rental company operating across Europe.</p>
+                        <span class="project-cta">View case study <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </a>
+                    <a class="project-card" href="shopping_window.html">
+                        <div class="project-cover project-cover-full">
+                            <img src="images/poseidon-screen-1.jpg" width="1480" height="740" alt="Poseidon shopping window screen showing a Vivobarefoot shoe">
+                        </div>
+                        <div class="project-heading">
+                            <h3>Poseidon: Shopping Window</h3>
+                            <span class="project-year">2018</span>
+                        </div>
+                        <p>Turning shop windows into touch screens where people can buy outside store opening hours.</p>
+                        <span class="project-cta">View case study <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </a>
+            </div>
         </section>
-        <section id="contact">
-            <h2 class="section-title">
-                Connect
-            </h2>
-            <p>
-                You can email me at <span class="tooltip-container"><a class="email">hello@lecongduy.com</a><span class="tooltip">Copy my email address</span></span>, or view my resume on <a rel="noopener" href="https://read.cv/jackyle" target="_blank">read.cv</a> and <a rel="noopener" href="https://www.linkedin.com/in/jacky-le-51b44a29/" target="_blank">LinkedIn</a>.
-            </p>
+
+        <section id="about" class="section container split">
+            <h2>About</h2>
+            <div class="prose">
+                <p>As someone who has been working for nearly 2 decades in the industry, I've seen many trends come and go, and I've picked up a lot over the years.</p>
+                <p>I see design as a broad topic that touches every part of our lives, something organic and ever-changing that comes in many different guises. There is no one process or method in which it happens. The creative possibilities inherent in everything are what always fascinates me regardless of the industry or user demographic.</p>
+                <p>After all, I truly believe there is no boring way to make money, and every venture is a fun new playground in which to try brave new things. Change is the only constant. My goal is to always challenge everything and think critically. Never follow convention and define success on your terms.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="section container split">
+            <h2>Contact</h2>
+            <div class="prose">
+                <a class="contact-email" href="mailto:hello@lecongduy.com">hello@lecongduy.com</a>
+                <div class="actions">
+                    <button type="button" class="button" id="copy-email" data-email="hello@lecongduy.com" hidden>Copy email</button>
+                    <a class="button" rel="noopener" href="https://www.linkedin.com/in/jacky-le-51b44a29/" target="_blank">LinkedIn</a>
+                </div>
+                <p class="visually-hidden" id="copy-status" role="status"></p>
+            </div>
         </section>
     </main>
-    <footer>
-        <div class="footer-container">
-            <p class="footer-text-light">
-                &#169; Duy Le (Jacky)  2024
-            </p>
+    <footer class="site-footer">
+        <div class="container site-footer-inner">
+            <p>&copy; 2026 Duy Le (Jacky)</p>
+            <a href="#top">Back to top</a>
         </div>
     </footer>
     <script src="./theme-switcher.js" defer></script>
     <script src="./copy-email.js" defer></script>
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </body>
 
 </html>

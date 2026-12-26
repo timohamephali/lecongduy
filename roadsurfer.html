@@ -2,132 +2,153 @@
 <html lang="en" dir="ltr">
 
 <head>
-   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MW7R69FB78"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-MW7R69FB78');
-</script>
     <meta charset="UTF-8">
-    <title>Duy Le (Jacky)  &mdash; Product Designer</title>
-    <meta name="author" content="Duy Le ">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Duy Le ">
-    <meta name="description" content="Product &amp; Experience Designer based in Ho Chi Minh City, Vietnam.">
+    <title>Redesigning Roadsurfer &mdash; Duy Le (Jacky)</title>
+    <meta name="author" content="Duy Le (Jacky)">
+    <meta name="description" content="Booking site and back-office redesign for Roadsurfer, a campervan rental company operating across Europe.">
+    <meta name="color-scheme" content="light dark">
 
-    
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Roadsufer &mdash; Duy Le">
-    <meta property="og:url" content="https://lecongduy.com/roadsufer">
+    <meta property="og:title" content="Redesigning Roadsurfer &mdash; Duy Le (Jacky)">
+    <meta property="og:description" content="Booking site and back-office redesign for Roadsurfer, a campervan rental company operating across Europe.">
+    <meta property="og:url" content="https://lecongduy.com/roadsurfer.html">
+    <meta property="og:image" content="https://lecongduy.com/images/roadsurfer-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" type="image/png" href="./assets/favicon.png">
+    <!-- Apply the theme before first paint so the page never flashes -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var dark = saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === 'dark';
+            document.documentElement.classList.toggle('dark', dark);
+        })();
+    </script>
+
     <link rel="icon" type="image/png" href="./assets/favicon.png">
     <link rel="apple-touch-icon" href="./assets/apple-icon.png">
-    <link rel="stylesheet" href="css/styles.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz@1,6..72&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MW7R69FB78"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-MW7R69FB78');
+    </script>
 </head>
 
-<body>
-    <header>
-        <div class="menu">
-            <div class="menu-container">
-                <div class="back-button-container">
-                    <a class="back-button" href="./">Home</a>
-                </div>
-                <div class="theme-switcher-container">
-                    <button title="Toggle theme" id="theme-switcher">
-                        <ion-icon alt="Theme switcher icon" name="moon"></ion-icon>
-                    </button>
-                </div>
-            </div>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <a class="site-name" href="./">Duy Le <span class="site-name-alt">(Jacky)</span></a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="./#work">Work</a>
+                <a href="./#about">About</a>
+                <a href="./#contact">Contact</a>
+                <button type="button" class="icon-button" id="theme-switcher" aria-label="Switch to dark theme">
+                    <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
+                    <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg>
+                </button>
+            </nav>
         </div>
-        <h1 class="main-title">
-          Roadsurfer.com
-      </h1>
-        <p class="project-metadata">
-            2019
-        </p>
-        <p>
-            Roadsurfer is the biggest campervan expert in Europe. At roadsurfer, you can rent cool and colourful Campervan models in Germany, France, Spain, Portugal, ...
-
-
-        </p>
-        <p>
-            I helped to design Roadsufer's booking site and redesign Roadsurfer's back-office site by laying out foundations including information architecture, content strategy, and an updated layout direction for Roadsurfer that our customers could resonate with.
-        </p>
-        <figure class="project-img">
-            <img class="image" src="images/roadsurfer-cover.png" alt="">
-        </figure>
     </header>
-    <main>
-        <section>
-            
-            <h2 class="section-title_project">
-                We kicked off the project with three simple questions: What is not working? How might we communicate better with our customers ? How might we minimize back-office operations?
-            </h2>
-          
-            <figure class="project-img">
-                <img class="image" src="images/roadsurfer-sitemap.png" alt="roadsurfer-sitemap">
-               
+    <main id="main" class="case container">
+        <div class="case-intro">
+            <a class="back-link" href="./#work"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+            <h1>Redesigning Roadsurfer</h1>
+            <p class="lead">Roadsurfer rents out cool and colourful campervans in Germany, France, Spain, Portugal and more.</p>
+            <dl class="meta">
+                <div><dt>Year</dt><dd>2019</dd></div>
+                <div><dt>Scope</dt><dd>Booking site, back office</dd></div>
+                <div><dt>Focus</dt><dd>Information architecture, content strategy, layout</dd></div>
+            </dl>
+        </div>
+            <figure class="wide">
+                <a class="zoom" href="images/roadsurfer-cover.png">
+                    <img src="images/roadsurfer-cover.png" width="1920" height="1370" alt="Roadsurfer back-office screens: booking plan, damage export and booking detail">
+                    <span class="zoom-hint" aria-hidden="true">Enlarge</span>
+                </a>
+                <figcaption>Back-office screens: booking plan, damage export and booking detail.</figcaption>
             </figure>
-            
+        <section>
+            <p>I helped to design Roadsurfer's booking site and redesign its back-office site by laying out foundations including information architecture, content strategy, and an updated layout direction that customers could resonate with.</p>
+            <h2>We kicked off the project with three simple questions</h2>
+            <ol class="questions">
+                <li>What is not working?</li>
+                <li>How might we communicate better with our customers?</li>
+                <li>How might we minimize back-office operations?</li>
+            </ol>
         </section>
         <section>
-           
-            <figure class="project-img">
-                <img class="image" src="images/Backoffice-1.png" alt="Backoffice-1">
-               
+            <h2>Information architecture</h2>
+            <figure class="wide">
+                <a class="zoom" href="images/roadsurfer-sitemap.png">
+                    <img src="images/roadsurfer-sitemap.png" width="1860" height="795" alt="Back-office sitemap, from login and dashboard down to bookings, vehicles, items, campaigns and settings" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">Enlarge</span>
+                </a>
+                <figcaption>Back-office sitemap, from login and dashboard to bookings, vehicles, items, campaigns and settings.</figcaption>
             </figure>
-            <figure class="project-img">
-                <img class="image" src="images/Roadsufer_pickup.png" alt="Roadsufer_pickup">
-                
-            </figure>
-            <figure class="project-img">
-                <img class="image" src="images/roadsurfer_booking.png" alt="Liquid homepage content strategy">
-                <figcaption>Roadsurfer designed booking site: Home booking, Select Camper,Select items and Payment page.</figcaption>
-            </figure>
-        </section>
-      
-        <section>
-            
-            <figure class="project-img">
-                <img class="image" src="images/Roadsufer_mobile.png" alt="Liquid redesigned homepage">
-                
-            </figure>
-           
         </section>
         <section>
-            <h2 class="section-title_project">
-                Closure and takeaway
-            </h2>
-            <p>
-                Being a key member of this project was an amazing opportunity to learn not only about my own process but also my team and organization, even though I did not get to finish it. I learned a great amount of knowledge by practicing a ton and making mistakes, such as going straight to designing high-fidelity mockups without doing any wireframes or considering doing prototypes to understand the whole picture of what we were building, and also redesigning something just for the sake of it — doing the “how” without knowing the “why.”
-            </p>
-            <p>
-                I would like to thank  <a href="https://www.linkedin.com/in/vohongba/" target="_blank" rel="noopener"> Ba Vo</a> &amp;  <a href="https://www.linkedin.com/in/duylequang/" target="_blank" rel="noopener"> Duy Le Quang </a> for his help mentoring me at every step during the process.
-
-               
-            </p>
+            <h2>Back office</h2>
+            <figure class="wide">
+                <a class="zoom" href="images/Backoffice-1.png">
+                    <img src="images/Backoffice-1.png" width="1920" height="1435" alt="Four back-office screens: booking plan timeline, damage report, vehicle list and new booking" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">Enlarge</span>
+                </a>
+                <figcaption>Booking plan, damage report, vehicle list and new booking.</figcaption>
+            </figure>
+            <figure class="wide">
+                <a class="zoom zoom-tall" href="images/Roadsufer_pickup.png">
+                    <img src="images/Roadsufer_pickup.png" width="1920" height="3994" alt="Back-office screens for creating a vehicle, handling pickup and return, and viewing an order" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">View full screen design</span>
+                </a>
+                <figcaption>Vehicle creation, pickup and return, and order detail.</figcaption>
+            </figure>
         </section>
+        <section>
+            <h2>Booking site</h2>
+            <figure class="wide">
+                <a class="zoom zoom-tall" href="images/roadsurfer_booking.png">
+                    <img src="images/roadsurfer_booking.png" width="1919" height="2954" alt="Desktop booking flow: home, select camper, select extras, personal details and payment" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">View full screen design</span>
+                </a>
+                <figcaption>Desktop booking flow: home, select camper, select extras, personal details and payment.</figcaption>
+            </figure>
+            <figure class="wide">
+                <a class="zoom" href="images/Roadsufer_mobile.png">
+                    <img src="images/Roadsufer_mobile.png" width="1939" height="1736" alt="The same booking flow on five mobile screens" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">Enlarge</span>
+                </a>
+                <figcaption>The same booking flow on mobile.</figcaption>
+            </figure>
+        </section>
+        <section>
+            <h2>Closure and takeaway</h2>
+            <p>Being a key member of this project was an amazing opportunity to learn not only about my own process but also my team and organization, even though I did not get to finish it. I learned a great amount of knowledge by practicing a ton and making mistakes, such as going straight to designing high-fidelity mockups without doing any wireframes or considering doing prototypes to understand the whole picture of what we were building, and also redesigning something just for the sake of it &mdash; doing the &ldquo;how&rdquo; without knowing the &ldquo;why.&rdquo;</p>
+            <p>I would like to thank <a href="https://www.linkedin.com/in/vohongba/" target="_blank" rel="noopener">Ba Vo</a> &amp; <a href="https://www.linkedin.com/in/duylequang/" target="_blank" rel="noopener">Duy Le Quang</a> for their help mentoring me at every step during the process.</p>
+        </section>
+        <a class="next-project container" href="shopping_window.html">
+            <span>Next project</span>
+            <strong>Poseidon: Shopping Window <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong>
+        </a>
     </main>
-    <footer>
-        <div class="footer-container">
-            <p class="footer-text">Next</p>
-            <p class="footer-project-title">
-                <a href="shopping_window.html">Poseidon: Shopping Window</a>
-            </p>
+    <footer class="site-footer">
+        <div class="container site-footer-inner">
+            <p>&copy; 2026 Duy Le (Jacky)</p>
+            <a href="#top">Back to top</a>
         </div>
     </footer>
-    <script src="theme-switcher.js" defer></script>
-    <script src="image-viewer.js" defer></script>
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="./theme-switcher.js" defer></script>
+    <script src="./image-viewer.js" defer></script>
 </body>
 
 </html>
